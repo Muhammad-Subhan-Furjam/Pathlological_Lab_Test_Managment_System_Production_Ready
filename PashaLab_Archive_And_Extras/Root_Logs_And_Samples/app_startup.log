@@ -1,0 +1,17 @@
+[11/9/2026 12:19:26 AM] OnStartup started
+[11/9/2026 12:19:26 AM] Initializing DB...
+[11/9/2026 12:19:39 AM] DB Initialized successfully
+[11/9/2026 12:19:40 AM] IsLicensed: True, MachineId: PLAB-9CDB-926B-E5FF
+[11/9/2026 12:19:40 AM] Opening LoginWindow
+[11/9/2026 12:19:42 AM] DispatcherUnhandledException: 'Provide value on 'System.Windows.StaticResourceExtension' threw an exception.' Line number '23' and line position '25'.
+   at System.Windows.Markup.XamlReader.RewrapException(Exception e, IXamlLineInfo lineInfo, Uri baseUri)
+   at System.Windows.Markup.WpfXamlLoader.Load(XamlReader xamlReader, IXamlObjectWriterFactory writerFactory, Boolean skipJournaledProperties, Object rootObject, XamlObjectWriterSettings settings, Uri baseUri)
+   at System.Windows.Markup.WpfXamlLoader.LoadBaml(XamlReader xamlReader, Boolean skipJournaledProperties, Object rootObject, XamlAccessLevel accessLevel, Uri baseUri)
+   at System.Windows.Markup.XamlReader.LoadBaml(Stream stream, ParserContext parserContext, Object parent, Boolean closeStream)
+   at System.Windows.Application.LoadComponent(Object component, Uri resourceLocator)
+   at PathoLabProCSharp.Views.LoginWindow.InitializeComponent() in c:\Users\Hurmet Fatima\Downloads\lab_templates-20261105T182553Z-1-001\lab_templates\PathoLabProCSharp\Views\LoginWindow.xaml:line 1
+   at PathoLabProCSharp.Views.LoginWindow..ctor() in c:\Users\Hurmet Fatima\Downloads\lab_templates-20261105T182553Z-1-001\lab_templates\PathoLabProCSharp\Views\LoginWindow.xaml.cs:line 15
+   at PathoLabProCSharp.App.OnStartup(StartupEventArgs e) in c:\Users\Hurmet Fatima\Downloads\lab_templates-20261105T182553Z-1-001\lab_templates\PathoLabProCSharp\App.xaml.cs:line 74
+   at System.Windows.Application.<.ctor>b__1_0(Object unused)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
