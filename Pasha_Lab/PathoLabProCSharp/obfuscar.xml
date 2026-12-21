@@ -1,0 +1,20 @@
+<?xml version='1.0'?>
+<Obfuscator>
+  <Var name="InPath" value=".\bin\Release\win-x64\publish" />
+  <Var name="OutPath" value=".\bin\Release\win-x64\publish\Obfuscated" />
+  <Var name="KeepPublicApi" value="false" />
+  <Var name="HidePrivateApi" value="true" />
+  <Var name="HideStrings" value="true" />
+  <Var name="UseUnicodeNames" value="false" />
+  <Var name="ReuseNames" value="true" />
+  <Var name="RenameProperties" value="false" />
+  <Var name="RenameEvents" value="false" />
+  <Var name="RenameFields" value="true" />
+
+  <Module file="$(InPath)\PathoLabPro.dll">
+    <SkipType name="PathoLabProCSharp.Views.*" />
+    <SkipType name="PathoLabProCSharp.Models.*" />
+    <SkipType name="PathoLabProCSharp.App" />
+    <SkipType name="PathoLabProCSharp.Services.LicenseData" />
+  </Module>
+</Obfuscator>

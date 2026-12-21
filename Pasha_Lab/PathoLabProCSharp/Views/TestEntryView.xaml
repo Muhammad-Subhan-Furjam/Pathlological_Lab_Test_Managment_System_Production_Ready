@@ -1,0 +1,369 @@
+<UserControl x:Class="PathoLabProCSharp.Views.TestEntryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Margin="16">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380" MinWidth="260" MaxWidth="580" />
+            <ColumnDefinition Width="8" />
+            <ColumnDefinition Width="*" MinWidth="420" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Column: Patient Booking & Test Selection Cart -->
+        <Border Grid.Column="0" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <!-- Structured Patient Info Card -->
+                    <Border Background="#F8FAFC" BorderBrush="#BFDBFE" BorderThickness="1.2" CornerRadius="8" Padding="11,9" Margin="0,0,0,12">
+                        <Grid>
+                            <!-- Empty State -->
+                            <TextBlock x:Name="TxtPatientEmpty"
+                                       Text="👤 No Patient Selected — Please select a patient from the Patients Registry."
+                                       TextWrapping="Wrap"
+                                       Foreground="#1E40AF"
+                                       FontWeight="SemiBold"
+                                       FontSize="12"
+                                       VerticalAlignment="Center" />
+
+                            <!-- Populated Structured Patient Details -->
+                            <StackPanel x:Name="PnlPatientDetails" Visibility="Collapsed">
+                                <!-- Top Header: Patient Name & Patient ID Badge -->
+                                <DockPanel Margin="0,0,0,6" LastChildFill="True">
+                                    <Border DockPanel.Dock="Right" Background="#DBEAFE" CornerRadius="4" Padding="8,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtPatientIdBadge" Text="ID: -" Foreground="#1D4ED8" FontWeight="Bold" FontSize="11.5" />
+                                    </Border>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="👤 " FontSize="13.5" Foreground="#1E3A8A" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="TxtPatientName" Text="Patient Name" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <Border Height="1" Background="#E2E8F0" Margin="0,0,0,6" />
+
+                                <!-- Clean 2-Column Key/Value Demographics Grid -->
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.1*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="1.0*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" FontSize="11.5" Foreground="#334155" TextTrimming="CharacterEllipsis" Margin="0,0,0,3">
+                                        <Run Text="S/O, D/O, W/O: " FontWeight="SemiBold" Foreground="#64748B" /><Run x:Name="RunPatientRelation" Text="-" FontWeight="SemiBold" Foreground="#0F172A" />
+                                    </TextBlock>
+                                    <TextBlock Grid.Row="0" Grid.Column="2" FontSize="11.5" Foreground="#334155" TextTrimming="CharacterEllipsis" Margin="0,0,0,3">
+                                        <Run Text="Age / Gender: " FontWeight="SemiBold" Foreground="#64748B" /><Run x:Name="RunPatientAgeGender" Text="-" FontWeight="SemiBold" Foreground="#0F172A" />
+                                    </TextBlock>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" FontSize="11.5" Foreground="#334155" TextTrimming="CharacterEllipsis">
+                                        <Run Text="Phone: " FontWeight="SemiBold" Foreground="#64748B" /><Run x:Name="RunPatientPhone" Text="-" FontWeight="SemiBold" Foreground="#0F172A" />
+                                    </TextBlock>
+                                    <TextBlock Grid.Row="1" Grid.Column="2" FontSize="11.5" Foreground="#334155" TextTrimming="CharacterEllipsis">
+                                        <Run Text="CNIC: " FontWeight="SemiBold" Foreground="#64748B" /><Run x:Name="RunPatientCnic" Text="-" FontWeight="SemiBold" Foreground="#0F172A" />
+                                    </TextBlock>
+
+                                    <Border x:Name="BdrPatientOrderNo" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Visibility="Collapsed"
+                                            Background="#ECFDF5" BorderBrush="#A7F3D0" BorderThickness="1" CornerRadius="4" Padding="7,3" Margin="0,5,0,0">
+                                        <TextBlock FontSize="11.5" TextTrimming="CharacterEllipsis">
+                                            <Run Text="Order No: " FontWeight="Bold" Foreground="#047857" /><Run x:Name="RunPatientOrderNo" Text="-" FontWeight="Bold" Foreground="#065F46" />
+                                        </TextBlock>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Sampling & Report Dates -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Sampling Date *" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,4" />
+                            <TextBox x:Name="TxtSamplingDate" Height="34" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Report Date (or 'Pending') *" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,4" />
+                            <TextBox x:Name="TxtReportDate" Height="34" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Referred By (Doctor / Self)" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,4" />
+                    <ComboBox x:Name="CmbReferredBy" IsEditable="True" Height="34" Margin="0,0,0,12" ToolTip="Select doctor from list or type/edit custom name">
+                        <ComboBoxItem Content="Self" IsSelected="True" />
+                        <ComboBoxItem Content="Dr. Najaf Ali Pasha" />
+                        <ComboBoxItem Content="Dr. Javaid Naseem Malik" />
+                        <ComboBoxItem Content="Dr. Khurram Zafar" />
+                        <ComboBoxItem Content="Dr. Hamza Mansoor Ali Khan" />
+                        <ComboBoxItem Content="Dr. Khawar Mansoor Ali Khan" />
+                        <ComboBoxItem Content="Dr. M. Aslam Makhdoome" />
+                        <ComboBoxItem Content="Dr. Rohoma Khawar Khan" />
+                    </ComboBox>
+
+                    <!-- Add Test Section with Search Option & Dropdown Menu -->
+                    <TextBlock Text="Add Tests to Order:" FontWeight="Bold" Foreground="{StaticResource TextDark}" Margin="0,0,0,6" />
+                    
+                    <!-- Search Input Box -->
+                    <Grid Margin="0,0,0,6">
+                        <TextBox x:Name="TxtSearchTest" Height="34" Padding="8,6" TextChanged="TxtSearchTest_TextChanged" KeyDown="TxtSearchTest_KeyDown" ToolTip="Type test number or name and press Enter to add" />
+                        <TextBlock x:Name="TxtSearchTestPlaceholder" Text="🔍 Type test # or name to filter (Enter to add)..." Foreground="{StaticResource TextMuted}" 
+                                   IsHitTestVisible="False" VerticalAlignment="Center" Margin="10,0,0,0" />
+                    </Grid>
+
+                    <!-- Dropdown Menu & Add Button -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="110" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox Grid.Column="0" x:Name="CmbTemplate" Height="36" DisplayMemberPath="TestName" ToolTip="Browse or select test from dropdown" />
+                        <Button Grid.Column="2" Content="➕ Add Test" Style="{StaticResource PrimaryBtn}" Height="36" Click="BtnAddTestToOrder_Click" />
+                    </Grid>
+
+                    <!-- Ordered Tests Cart Table Header -->
+                    <TextBlock Text="Ordered Tests in this Receipt / Report:" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource TextMuted}" Margin="0,0,0,6" />
+                </StackPanel>
+
+                <!-- Ordered Tests Cart Table (Expands to fill all remaining vertical space) -->
+                <DataGrid Grid.Row="1" x:Name="GridOrderedTests" AutoGenerateColumns="False" CanUserAddRows="False"
+                          MinHeight="180" VerticalAlignment="Stretch" Margin="0,0,0,4" RowHeight="32" SelectionUnit="Cell" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="#" Binding="{Binding SequentialNumber}" Width="38" />
+                        <DataGridTextColumn Header="Test Name" Binding="{Binding CleanName}" Width="*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                    <Setter Property="ToolTip" Value="{Binding CleanName}" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Price (PKR)" Binding="{Binding Price, StringFormat={}{0:N0}}" Width="85" />
+                        <DataGridTemplateColumn Header="Action" Width="52">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="✕" Style="{StaticResource DangerBtn}" Height="22" Width="26" Padding="0" Click="BtnRemoveOrderedTest_Click" Tag="{Binding}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Interactive Section Resizer Splitter -->
+        <GridSplitter Grid.Column="1" Style="{StaticResource ModernGridSplitter}" ToolTip="Drag to resize sections (Patient Cart vs Results Entry)" />
+
+        <!-- Right Column: Results Entry Grid for Ordered Tests -->
+        <Border Grid.Column="2" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="📋 Enter Results &amp; Parameter Values for Ordered Tests:" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" x:Name="BtnClearOrder" Content="🔄 Clear Form" Style="{StaticResource SecondaryBtn}" Height="30" Padding="12,3" FontSize="12" FontWeight="SemiBold" Click="BtnClearOrder_Click" ToolTip="Reset order form and clear screen to start fresh" />
+                </Grid>
+
+                <!-- Dynamic Results Entry for Each Ordered Test -->
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="ItemsOrderedTestParameters" PreviewKeyDown="ItemsOrderedTestParameters_PreviewKeyDown">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#FFFFFF" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="6" Padding="14" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <TextBlock Text="{Binding DisplayTitle}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource AccentBlue}" />
+                                        </Grid>
+
+                                        <DataGrid ItemsSource="{Binding Parameters}" AutoGenerateColumns="False" CanUserAddRows="False" RowHeight="34" 
+                                                  EnableRowVirtualization="False"
+                                                  PreviewKeyDown="ResultDataGrid_PreviewKeyDown"
+                                                  HeadersVisibility="Column" SelectionUnit="Cell" SelectionMode="Single" 
+                                                  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                                  ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                            <DataGrid.Columns>
+                                                <!-- Parameter Name -->
+                                                <DataGridTextColumn Header="Parameter Name" Binding="{Binding ParamName}" Width="2*" MinWidth="160" IsReadOnly="True">
+                                                    <DataGridTextColumn.ElementStyle>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                                            <Setter Property="FontWeight" Value="SemiBold" />
+                                                            <Setter Property="Foreground" Value="{StaticResource TextDark}" />
+                                                            <Setter Property="Padding" Value="8,0" />
+                                                        </Style>
+                                                    </DataGridTextColumn.ElementStyle>
+                                                </DataGridTextColumn>
+
+                                                <!-- Result Value (Editable Dropdown with Suggested Normal Values) -->
+                                                <DataGridTemplateColumn Header="Result Value" Width="1.3*" MinWidth="130">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <ComboBox Tag="ResultBox"
+                                                                      ItemsSource="{Binding SuggestedNormalValues}"
+                                                                      TextSearch.TextPath="Text"
+                                                                      Text="{Binding ResultValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                      IsEditable="True"
+                                                                      Height="28"
+                                                                      Padding="6,2"
+                                                                      FontWeight="Bold"
+                                                                      FontSize="13"
+                                                                      VerticalContentAlignment="Center"
+                                                                      ToolTip="Select from dropdown or type custom result (Enter = save/navigate dropdown, ↑/↓ = move rows)"
+                                                                      LostFocus="ResultValue_LostFocus"
+                                                                      PreviewKeyDown="ResultValue_PreviewKeyDown">
+                                                                <ComboBox.ItemContainerStyle>
+                                                                    <Style TargetType="ComboBoxItem">
+                                                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                                                    </Style>
+                                                                </ComboBox.ItemContainerStyle>
+                                                                <ComboBox.ItemTemplate>
+                                                                    <DataTemplate>
+                                                                        <Grid HorizontalAlignment="Stretch" MinWidth="120">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="*" />
+                                                                                <ColumnDefinition Width="Auto" />
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <TextBlock Grid.Column="0" Text="{Binding Text}" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="13" />
+                                                                            <Button Grid.Column="1"
+                                                                                    Content="✖"
+                                                                                    Foreground="#EA580C"
+                                                                                    FontWeight="Bold"
+                                                                                    FontSize="11"
+                                                                                    Background="Transparent"
+                                                                                    BorderThickness="0"
+                                                                                    Padding="6,1"
+                                                                                    Margin="10,0,0,0"
+                                                                                    HorizontalAlignment="Right"
+                                                                                    VerticalAlignment="Center"
+                                                                                    Cursor="Hand"
+                                                                                    ToolTip="Remove this value from dropdown"
+                                                                                    PreviewMouseLeftButtonDown="BtnRemoveCustomOption_PreviewMouseDown"
+                                                                                    Click="BtnRemoveCustomOption_Click" />
+                                                                        </Grid>
+                                                                    </DataTemplate>
+                                                                </ComboBox.ItemTemplate>
+                                                            </ComboBox>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+
+                                                <!-- Normal Range -->
+                                                <DataGridTextColumn Header="Normal Range" Binding="{Binding NormalRange}" Width="1.3*" MinWidth="120" IsReadOnly="True">
+                                                    <DataGridTextColumn.ElementStyle>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                                            <Setter Property="HorizontalAlignment" Value="Center" />
+                                                            <Setter Property="Padding" Value="6,0" />
+                                                        </Style>
+                                                    </DataGridTextColumn.ElementStyle>
+                                                </DataGridTextColumn>
+
+                                                <!-- Unit -->
+                                                <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="0.9*" MinWidth="70" IsReadOnly="True">
+                                                    <DataGridTextColumn.ElementStyle>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                                            <Setter Property="HorizontalAlignment" Value="Center" />
+                                                            <Setter Property="Padding" Value="4,0" />
+                                                        </Style>
+                                                    </DataGridTextColumn.ElementStyle>
+                                                </DataGridTextColumn>
+
+                                                <!-- Flag / Status (Editable Dropdown) -->
+                                                <DataGridTemplateColumn Header="Flag / Status" Width="1.1*" MinWidth="95">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <ComboBox Tag="FlagCombo"
+                                                                      ItemsSource="{Binding FlagOptions}"
+                                                                      Text="{Binding Flag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                      IsEditable="True"
+                                                                      Height="28"
+                                                                      Padding="4,2"
+                                                                      FontWeight="Bold"
+                                                                      FontSize="12"
+                                                                      Foreground="{StaticResource TextDark}"
+                                                                      VerticalContentAlignment="Center"
+                                                                      HorizontalContentAlignment="Center"
+                                                                      ToolTip="Flag / Status (Use ← to return to Result, ↑ ↓ to navigate rows)"
+                                                                      LostFocus="FlagCombo_LostFocus"
+                                                                      PreviewKeyDown="FlagCombo_PreviewKeyDown">
+                                                                <ComboBox.ItemContainerStyle>
+                                                                    <Style TargetType="ComboBoxItem">
+                                                                        <Setter Property="FontWeight" Value="Bold" />
+                                                                        <Setter Property="FontSize" Value="12" />
+                                                                        <Setter Property="Foreground" Value="{StaticResource TextDark}" />
+                                                                    </Style>
+                                                                </ComboBox.ItemContainerStyle>
+                                                            </ComboBox>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Single Report Remarks / Clinical Notes Section for the Entire Report -->
+                <Border Grid.Row="3" Background="#F8FAFC" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="6" Padding="10,6">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <DockPanel Grid.Row="0" Margin="0,0,0,3" LastChildFill="False">
+                            <TextBlock DockPanel.Dock="Left" Text="📝 Report Remarks / Clinical Advice:" FontWeight="Bold" FontSize="12.5" Foreground="{StaticResource AccentBlue}" VerticalAlignment="Center" />
+                            <Button DockPanel.Dock="Right" x:Name="BtnClearRemarks" Content="✖ Clear" Style="{StaticResource SecondaryBtn}" Height="23" Padding="8,1" FontSize="11" Click="BtnClearRemarks_Click" ToolTip="Clear the remarks text area" />
+                            <Button DockPanel.Dock="Right" x:Name="BtnInsertSampleRemarks" Content="💡 Standard Note" Style="{StaticResource SecondaryBtn}" Height="23" Padding="8,1" FontSize="11" Margin="0,0,6,0" Click="BtnInsertSampleRemarks_Click" ToolTip="Insert standard clinical correlation note" />
+                        </DockPanel>
+                        <TextBox Grid.Row="1" x:Name="TxtReportRemarks" Height="50" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontSize="12" Padding="6,3" BorderBrush="{StaticResource BorderLight}" ToolTip="Enter remarks, clinical correlation notes, or advice to be printed on this report" />
+                    </Grid>
+                </Border>
+
+                <!-- Bottom Action Row: Clean 3-Button Bar (No Hint Text) -->
+                <Border Grid.Row="5" Background="#F8FAFC" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="1.25*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="1.15*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="💾 Save Results" Style="{StaticResource EmeraldBtn}" Height="36" Padding="10,4" FontWeight="Bold" Click="BtnSaveResults_Click" />
+                        <Button Grid.Column="2" Content="📋 Report Only (No Letterhead)" Style="{StaticResource DarkBtn}" Height="36" Padding="10,4" FontWeight="Bold" Click="BtnReportLetterhead_Click" ToolTip="Export/Print Report Body without Header &amp; Footer for Pre-Printed Letterhead Pads" />
+                        <Button Grid.Column="4" Content="📄 Complete Report (PDF)" Style="{StaticResource PrimaryBtn}" Height="36" Padding="10,4" FontWeight="Bold" Click="BtnReport_Click" ToolTip="Export complete clinical report including official lab header and footer" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

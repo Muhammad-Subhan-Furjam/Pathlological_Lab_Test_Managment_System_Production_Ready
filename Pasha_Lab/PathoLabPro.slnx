@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Activation_Tool/PashaLab_Activator.csproj" />
+  <Project Path="Installer_Builder/PashaLabInstaller.csproj" />
+  <Project Path="Key_Generator_Tool/PashaLab_KeyGen.csproj" />
+  <Project Path="PathoLabProCSharp/PathoLabProCSharp.csproj" />
+</Solution>

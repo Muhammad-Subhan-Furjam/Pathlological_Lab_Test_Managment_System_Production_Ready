@@ -1,0 +1,139 @@
+<Window x:Class="PashaLab_Activator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pasha Lab Pro - Workstation Activation Tool"
+        Height="610" Width="620"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        Background="#F1F5F9">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="CardBg" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="BorderLight" Color="#E2E8F0" />
+        <SolidColorBrush x:Key="AccentBlue" Color="#0284C7" />
+        <SolidColorBrush x:Key="AccentSoft" Color="#E0F2FE" />
+        <SolidColorBrush x:Key="SuccessGreen" Color="#15803D" />
+        <SolidColorBrush x:Key="SuccessSoft" Color="#DCFCE7" />
+        <SolidColorBrush x:Key="WarnAmber" Color="#B45309" />
+        <SolidColorBrush x:Key="WarnSoft" Color="#FEF3C7" />
+        <SolidColorBrush x:Key="TextDark" Color="#0F172A" />
+        <SolidColorBrush x:Key="TextMuted" Color="#64748B" />
+
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBlue}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="#F8FAFC" />
+            <Setter Property="Foreground" Value="{StaticResource TextDark}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderLight}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Padding="22">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="14" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="18,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Pasha Lab Pro Activator" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" />
+                        <TextBlock Text="Offline Workstation License Verification &amp; Activation Tool" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <Border x:Name="BadgeStatus" Grid.Column="1" Background="{StaticResource WarnSoft}" CornerRadius="12" Padding="12,5" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtStatusBadge" Text="Checking..." FontWeight="Bold" FontSize="11" Foreground="{StaticResource WarnAmber}" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Activation Card -->
+            <Border Grid.Row="2" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="24,20">
+                <StackPanel VerticalAlignment="Top">
+                    <!-- Target Software Edition -->
+                    <TextBlock Text="Target Software Edition:" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,0,0,6" />
+                    <ComboBox x:Name="CmbEdition" Height="34" FontSize="13" Padding="10,6" Margin="0,0,0,14" SelectedIndex="0" SelectionChanged="CmbEdition_SelectionChanged">
+                        <ComboBoxItem Content="Pasha Lab Pro (All Tests)" Tag="PashaLabPro" />
+                        <ComboBoxItem Content="Pasha Lab Health (29 Tests)" Tag="PashaLabHealth" />
+                        <ComboBoxItem Content="Faseeh Lab Pro (All Tests)" Tag="FaseehLabPro" />
+                        <ComboBoxItem Content="Faseeh Lab Health (29 Tests)" Tag="FaseehLabHealth" />
+                    </ComboBox>
+
+                    <!-- Step 1: Hardware Machine ID -->
+                    <TextBlock Text="Step 1: Your Workstation Machine ID" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,0,0,6" />
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="96" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="TxtMachineId" Height="36" IsReadOnly="True" FontWeight="Bold" FontSize="13" Padding="10,7" Background="#F8FAFC" Foreground="{StaticResource AccentBlue}" />
+                        <Button Grid.Column="2" Content="Copy ID" Style="{StaticResource SecondaryBtn}" Height="36" Click="BtnCopyId_Click" />
+                    </Grid>
+                    <TextBlock Text="Send this Machine ID to your software administrator to receive your Activation Key." FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,0,0,16" />
+
+                    <!-- Step 2: Activation Key -->
+                    <TextBlock Text="Step 2: Enter Activation Key" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,0,0,6" />
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="96" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="TxtActivationKey" Height="38" FontWeight="Bold" FontSize="14" Padding="10,8" ToolTip="Format: ACT-XXXX-XXXX-XXXX-XXXX" />
+                        <Button Grid.Column="2" Content="Paste Key" Style="{StaticResource SecondaryBtn}" Height="38" Click="BtnPasteKey_Click" />
+                    </Grid>
+                    <TextBlock Text="Paste the ACT-XXXX-XXXX-XXXX-XXXX key provided for this computer." FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,0,0,16" />
+
+                    <!-- Activate Action -->
+                    <Button x:Name="BtnActivate" Content="Activate Workstation License" Style="{StaticResource PrimaryBtn}" Height="42" Click="BtnActivate_Click" Margin="0,0,0,16" FontSize="14" />
+
+                    <!-- License Storage Details -->
+                    <Border Background="#F8FAFC" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="6" Padding="14,10">
+                        <StackPanel>
+                            <TextBlock Text="License Status Details:" FontWeight="Bold" FontSize="11" Foreground="{StaticResource TextDark}" Margin="0,0,0,4" />
+                            <TextBlock x:Name="TxtStatusDetails" Text="Loading workstation license status..." FontSize="11" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,61 @@
+## Visual Studio & .NET Build Artifacts
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userosv
+*.userprefs
+*.sln.docstates
+.vs/
+.vscode/
+
+## Published & Distributables
+Published_Application/**/*.exe
+Published_Application/**/*.pdb
+Published_Application/**/*.lic
+Published_Application/**/*.txt
+Setup_Package/**/*.exe
+Setup_Package/**/*.pdb
+Key_Generator_Tool/Compiled/*.exe
+Key_Generator_Tool/Compiled/*.pdb
+Key_Generator_Tool/Compiled/*.lic
+Activation_Tool/Compiled/*.exe
+Activation_Tool/Compiled/*.pdb
+Activation_Tool/Compiled/*.lic
+Installer_Builder/payload.zip
+PathoLabProCSharp/license.lic
+
+# Keep font and asset directories in Published_Application
+!Published_Application/LatoFont/
+!Published_Application/LatoFont/**
+!Published_Application/*.png
+!Published_Application/*.jpg
+!Published_Application/*.ico
+
+## Databases & Runtime Cache
+*.db
+*.db-shm
+*.db-wal
+PathoLabProCSharp/patholab.db*
+Published_Application/**/patholab.db*
+
+## Generated Output Files & Reports
+*.pdf
+reports/
+test_outputs/
+csharp_test_outputs/
+Published_Application/reports/
+
+## Temporary / OS Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+**/.DS_Store
+$RECYCLE.BIN/
+*.tmp
+*.temp
+*.bak
+**/*.bak

@@ -1,0 +1,74 @@
+<UserControl x:Class="PathoLabProCSharp.Views.ExcelExportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Margin="16">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="18" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Top Filter Panel -->
+        <Border Grid.Row="0" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="14">
+            <StackPanel>
+                <TextBlock Text="📊 Excel Data Exporter &amp; Date Range Filter" FontSize="16" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" Margin="0,0,0,12" />
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Date Filter Mode: " VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,10,0" />
+                    <ComboBox x:Name="CmbFilterType" Width="210" Height="34" SelectionChanged="CmbFilterType_SelectionChanged" Margin="0,0,15,0">
+                        <ComboBoxItem Content="All Records" IsSelected="True" />
+                        <ComboBoxItem Content="Day (Today)" />
+                        <ComboBoxItem Content="Month (Current Month)" />
+                        <ComboBoxItem Content="Year (Current Year)" />
+                        <ComboBoxItem Content="Custom Date Range" />
+                    </ComboBox>
+
+                    <StackPanel x:Name="PnlCustomDate" Orientation="Horizontal" Visibility="Collapsed">
+                        <TextBlock Text="Start Date:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,6,0" />
+                        <TextBox x:Name="TxtStartDate" Width="110" Height="34" Margin="0,0,12,0" ToolTip="YYYY-MM-DD" />
+
+                        <TextBlock Text="End Date:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,6,0" />
+                        <TextBox x:Name="TxtEndDate" Width="110" Height="34" Margin="0,0,15,0" ToolTip="YYYY-MM-DD" />
+                    </StackPanel>
+
+                    <Button Content="🔄 Apply Filter Preview" Style="{StaticResource SecondaryBtn}" Height="34" Click="BtnPreview_Click" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Bottom Preview & Export Action Grid -->
+        <Border Grid.Row="2" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <TextBlock Text="📋 Filtered Patient Test Records Preview" FontSize="16" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" VerticalAlignment="Center" />
+                    <Button Content="📥 Export to Excel File (.xlsx)" Style="{StaticResource PrimaryBtn}" Height="36" HorizontalAlignment="Right" Click="BtnExport_Click" />
+                </Grid>
+
+                <DataGrid Grid.Row="2" x:Name="GridPreview" AutoGenerateColumns="False" IsReadOnly="True" RowHeight="36" 
+                          SelectionUnit="Cell" SelectionMode="Single" 
+                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Patient ID" Binding="{Binding PatientNo}" Width="95" FontWeight="SemiBold" />
+                        <DataGridTextColumn Header="Full Name" Binding="{Binding Name}" Width="1.6*" MinWidth="130" FontWeight="SemiBold" />
+                        <DataGridTextColumn Header="CNIC" Binding="{Binding Cnic}" Width="135" />
+                        <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="120" />
+                        <DataGridTextColumn Header="Order No" Binding="{Binding OrderNo}" Width="145" FontWeight="Bold" />
+                        <DataGridTextColumn Header="Sampling Date" Binding="{Binding SamplingDate}" Width="135" />
+                        <DataGridTextColumn Header="Report Date" Binding="{Binding ReportDate}" Width="135" />
+                        <DataGridTextColumn Header="Net Total (PKR)" Binding="{Binding NetTotal, StringFormat={}{0:N2}}" Width="115" FontWeight="Bold" />
+                        <DataGridTextColumn Header="Created Date" Binding="{Binding CreatedAt, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="1.4*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

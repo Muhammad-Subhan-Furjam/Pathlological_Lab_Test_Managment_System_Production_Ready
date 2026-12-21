@@ -1,0 +1,78 @@
+<Window x:Class="PathoLabProCSharp.Views.AdviceNoteDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Patient Advice &amp; Clinical Notes"
+        Height="440" Width="620"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BgLight}">
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Top Header Card -->
+        <Border Grid.Row="0" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="16,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="📝 Patient Advice &amp; Clinical Notes" FontSize="16" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" />
+                    <TextBlock x:Name="TxtPatientInfo" Text="Patient: -- | ID: -- | Order: --" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,3,0,0" FontWeight="SemiBold" />
+                </StackPanel>
+
+                <Border Grid.Column="1" Background="{StaticResource AccentSoft}" CornerRadius="6" Padding="10,4" VerticalAlignment="Center">
+                    <TextBlock Text="Order Advice" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentText}" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Main Body: Presets & Multiline Text -->
+        <Border Grid.Row="2" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="6" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Enter or customize clinical advice, remarks, or notes for this patient's test order:" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" />
+                    <TextBlock Text="Quick Presets (Click to insert):" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,4,0,0" />
+                    <WrapPanel Margin="0,4,0,0">
+                        <Button Content="📌 Correlate clinically" Style="{StaticResource SecondaryBtn}" Height="24" Padding="6,1" FontSize="11" Margin="0,0,6,4" Click="BtnPreset_Click" Tag="Screening test. Please correlate clinically with patient history." />
+                        <Button Content="📌 Fasting sample" Style="{StaticResource SecondaryBtn}" Height="24" Padding="6,1" FontSize="11" Margin="0,0,6,4" Click="BtnPreset_Click" Tag="12-hour fasting sample recommended for accurate correlation." />
+                        <Button Content="📌 Repeat after 48h" Style="{StaticResource SecondaryBtn}" Height="24" Padding="6,1" FontSize="11" Margin="0,0,6,4" Click="BtnPreset_Click" Tag="Repeat testing advised after 48 to 72 hours." />
+                        <Button Content="📌 Normal findings" Style="{StaticResource SecondaryBtn}" Height="24" Padding="6,1" FontSize="11" Margin="0,0,6,4" Click="BtnPreset_Click" Tag="All observed parameters fall within standard biological reference ranges." />
+                        <Button Content="✕ Clear" Style="{StaticResource SecondaryBtn}" Height="24" Padding="6,1" FontSize="11" Margin="0,0,6,4" Click="BtnClearText_Click" />
+                    </WrapPanel>
+                </StackPanel>
+
+                <TextBox Grid.Row="2" x:Name="TxtAdviceNote"
+                         AcceptsReturn="True" TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         FontSize="13" Padding="10"
+                         BorderBrush="{StaticResource BorderLight}" BorderThickness="1" />
+
+                <TextBlock Grid.Row="4" Text="💡 This customized note will be printed below test results on this patient's clinical report." FontSize="11" FontStyle="Italic" Foreground="{StaticResource TextMuted}" />
+            </Grid>
+        </Border>
+
+        <!-- Bottom Action Buttons -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel" Style="{StaticResource SecondaryBtn}" Height="34" Width="90" Margin="0,0,8,0" Click="BtnCancel_Click" />
+            <Button Content="💾 Save Note" Style="{StaticResource EmeraldBtn}" Height="34" Width="120" FontWeight="Bold" Click="BtnSave_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
+

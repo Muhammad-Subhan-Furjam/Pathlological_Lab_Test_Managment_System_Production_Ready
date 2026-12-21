@@ -1,0 +1,79 @@
+<Window x:Class="PathoLabProCSharp.Views.ActivationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pasha Lab Pro - Workstation Activation" 
+        Height="500" Width="540"
+        WindowStartupLocation="CenterScreen" 
+        ResizeMode="NoResize"
+        Background="{StaticResource BgLight}">
+
+    <Border Padding="24">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="14" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="18,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock x:Name="TxtEditionHeader" Text="🔬 Pasha Lab Pro" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" />
+                        <TextBlock Text="Workstation License Activation (Offline)" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="{StaticResource AccentSoft}" CornerRadius="12" Padding="10,4" VerticalAlignment="Center">
+                        <TextBlock Text="🔒 Node-Locked" FontWeight="Bold" FontSize="11" Foreground="{StaticResource AccentBlue}" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Main Activation Card -->
+            <Border Grid.Row="2" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="20">
+                <StackPanel VerticalAlignment="Center">
+
+                    <!-- Step 1: Machine ID Display -->
+                    <TextBlock Text="Step 1: Your Computer Machine ID" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,0,0,6" />
+                    <Grid Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="95" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="TxtMachineId" Height="36" IsReadOnly="True" FontWeight="Bold" FontSize="14" Padding="10,7" Foreground="{StaticResource AccentBlue}" Background="#F8FAFC" />
+                        <Button Grid.Column="2" x:Name="BtnCopyId" Content="📋 Copy ID" Style="{StaticResource SecondaryBtn}" Height="36" Click="BtnCopyId_Click" />
+                    </Grid>
+                    <TextBlock Text="• Please copy and send this Machine ID to your software provider to receive your official Activation Key." FontSize="11" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,18" />
+
+                    <!-- Step 2: Key Entry -->
+                    <TextBlock Text="Step 2: Enter Your Activation Key" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,0,0,6" />
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="80" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="TxtActivationKey" Height="36" FontSize="13" Padding="10,7" ToolTip="Paste activation key here" KeyDown="TxtActivationKey_KeyDown" />
+                        <Button Grid.Column="2" Content="📋 Paste" Style="{StaticResource SecondaryBtn}" Height="36" Click="BtnPasteKey_Click" />
+                    </Grid>
+                    <TextBlock Text="• Enter the activation key provided by the developer and click Activate." FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,0,0,20" />
+
+                    <!-- Action Buttons -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="90" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" x:Name="BtnActivate" Content="🔓 Activate Software" Style="{StaticResource PrimaryBtn}" Height="40" Click="BtnActivate_Click" FontSize="13" />
+                        <Button Grid.Column="2" Content="Exit" Style="{StaticResource SecondaryBtn}" Height="40" Click="BtnExit_Click" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

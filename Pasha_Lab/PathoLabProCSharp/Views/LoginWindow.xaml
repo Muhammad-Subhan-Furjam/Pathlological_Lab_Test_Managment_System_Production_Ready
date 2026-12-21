@@ -1,0 +1,40 @@
+<Window x:Class="PathoLabProCSharp.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pasha Lab - Laboratory Login" Height="500" Width="440"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="NoResize"
+        Background="{StaticResource BgLight}">
+
+    <Border BorderBrush="{StaticResource BorderDark}" BorderThickness="1" Padding="35" CornerRadius="12" Background="{StaticResource CardBg}">
+        <StackPanel VerticalAlignment="Center">
+            <!-- App Header -->
+            <TextBlock Text="🔬 Pasha Lab" FontSize="26" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" HorizontalAlignment="Center" />
+            <TextBlock Text="Diagnostic &amp; Laboratory Management System" FontSize="12" Foreground="{StaticResource TextMuted}" HorizontalAlignment="Center" Margin="0,4,0,25" />
+
+            <!-- Username Input -->
+            <TextBlock Text="Username" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,4" />
+            <TextBox x:Name="TxtUsername" Text="admin" Height="36" Margin="0,0,0,15" Padding="8" FontSize="13" />
+
+            <!-- Password Input -->
+            <TextBlock Text="Password" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,4" />
+            <Grid Margin="0,0,0,15">
+                <PasswordBox x:Name="TxtPassword" Password="admin123" Height="36" Padding="8,6,36,6" FontSize="13" PasswordChanged="TxtPassword_PasswordChanged" />
+                <TextBox x:Name="TxtPasswordVisible" Height="36" Padding="8,6,36,6" FontSize="13" Visibility="Collapsed" TextChanged="TxtPasswordVisible_TextChanged" />
+                <Button x:Name="BtnTogglePassword" Style="{StaticResource IconBtnStyle}" Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,2,0" Cursor="Hand" Click="BtnTogglePassword_Click" ToolTip="Show Password">
+                    <Path x:Name="IconPasswordToggle" Data="{StaticResource IconEyeNormal}" Fill="{StaticResource TextMuted}" Width="18" Height="14" Stretch="Uniform" />
+                </Button>
+            </Grid>
+
+            <!-- Role Preset Selector -->
+            <TextBlock Text="Quick Demo Presets:" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,0,0,4" />
+            <ComboBox x:Name="CmbPreset" Height="34" Margin="0,0,0,25" SelectionChanged="CmbPreset_SelectionChanged">
+                <ComboBoxItem Content="Administrator (admin / admin123)" IsSelected="True" />
+                <ComboBoxItem Content="Staff / Operator (employee / employee123)" />
+            </ComboBox>
+
+            <!-- Buttons -->
+            <Button Content="Sign In to Pasha Lab" Style="{StaticResource PrimaryBtn}" Height="40" Click="BtnLogin_Click" Margin="0,0,0,10" />
+            <Button Content="Exit Application" Style="{StaticResource SecondaryBtn}" Height="36" Click="BtnExit_Click" />
+        </StackPanel>
+    </Border>
+</Window>

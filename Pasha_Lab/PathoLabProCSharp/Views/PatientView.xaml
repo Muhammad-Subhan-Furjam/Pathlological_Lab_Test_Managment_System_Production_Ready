@@ -1,0 +1,134 @@
+<UserControl x:Class="PathoLabProCSharp.Views.PatientView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Margin="16">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="310" MinWidth="220" MaxWidth="500" />
+            <ColumnDefinition Width="8" />
+            <ColumnDefinition Width="*" MinWidth="420" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Column: Patient Intake Form -->
+        <Border Grid.Column="0" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="14">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="📝 Patient Registration" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" Margin="0,0,0,10" />
+
+                    <TextBlock Text="Patient ID / Patient No *" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                    <TextBox x:Name="TxtPatientNo" Height="32" Margin="0,0,0,8" MaxLength="10" PreviewTextInput="NumericOnly_PreviewTextInput" FontWeight="Bold" ToolTip="Patient ID (Numeric, auto-generated or enter custom ID)" />
+
+                    <TextBlock Text="Full Name *" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                    <TextBox x:Name="TxtName" Height="32" Margin="0,0,0,8" MaxLength="35" PreviewTextInput="AlphaOnly_PreviewTextInput" ToolTip="Enter Full Patient Name (Letters, spaces, '.' and '/' allowed, Max 35 chars)" />
+
+                    <TextBlock Text="CNIC Number (Optional)" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                    <TextBox x:Name="TxtCnic" Height="32" Margin="0,0,0,8" MaxLength="15" PreviewTextInput="NumericOnly_PreviewTextInput" TextChanged="TxtCnic_TextChanged" ToolTip="Optional 13 digits (XXXXX-XXXXXXX-X)" />
+
+                    <TextBlock Text="Phone Number (Optional)" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                    <TextBox x:Name="TxtPhone" Height="32" Margin="0,0,0,8" MaxLength="12" PreviewTextInput="NumericOnly_PreviewTextInput" TextChanged="TxtPhone_TextChanged" ToolTip="Optional 11 digits (XXXX-XXXXXXX)" />
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Age (e.g. 25 Y) *" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                            <TextBox x:Name="TxtAge" Height="32" MaxLength="15" ToolTip="e.g. 25 Y, 6 Months, 15 Days (Max 15 chars)" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Gender *" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                            <ComboBox x:Name="CmbGender" Height="32">
+                                <ComboBoxItem Content="Male" IsSelected="True" />
+                                <ComboBoxItem Content="Female" />
+                                <ComboBoxItem Content="Other" />
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="MR No (Medical Record #)" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                    <TextBox x:Name="TxtMrNo" Height="32" Margin="0,0,0,8" MaxLength="15" ToolTip="Optional MR Number (Max 15 chars)" />
+
+                    <TextBlock Text="S/O, D/O, W/O (Guardian / Relation)" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                    <TextBox x:Name="TxtRelation" Height="32" Margin="0,0,0,14" MaxLength="35" PreviewTextInput="AlphaOnly_PreviewTextInput" ToolTip="Guardian / Relation Name (Letters, spaces, '.' and '/' allowed, Max 35 chars)" />
+
+                    <Button Content="💾 Save Patient Record" Style="{StaticResource PrimaryBtn}" Height="36" Click="BtnSave_Click" Margin="0,0,0,6" />
+                    <Button Content="🔄 Clear Form" Style="{StaticResource SecondaryBtn}" Height="32" Click="BtnClear_Click" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Interactive Section Resizer Splitter -->
+        <GridSplitter Grid.Column="1" Style="{StaticResource ModernGridSplitter}" ToolTip="Drag to resize sections (Patient Intake vs Directory)" />
+
+        <!-- Right Column: Patient Directory Search & Table -->
+        <Border Grid.Column="2" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="260" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="📋 Registered Patients Directory" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" VerticalAlignment="Center" />
+                    <Grid Grid.Column="1">
+                        <TextBox x:Name="TxtSearch" Height="32" Padding="8,4" TextChanged="TxtSearch_TextChanged" ToolTip="Type Name, CNIC, Phone or ID to search" />
+                        <TextBlock x:Name="TxtSearchPlaceholder" Text="🔍 Search Name, CNIC, Phone, ID..." Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="10,0,0,0" IsHitTestVisible="False" />
+                    </Grid>
+                </Grid>
+
+                <DataGrid Grid.Row="2" x:Name="GridPatients" AutoGenerateColumns="False" IsReadOnly="True" RowHeight="38" 
+                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          SelectionUnit="FullRow" SelectionMode="Single" CanUserResizeColumns="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Patient ID" Binding="{Binding PatientNo}" Width="80" FontWeight="SemiBold" />
+                        <DataGridTextColumn Header="Full Name" Binding="{Binding Name}" Width="*" MinWidth="105" FontWeight="SemiBold" />
+                        <DataGridTextColumn Header="CNIC" Binding="{Binding Cnic}" Width="115" />
+                        <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="105" />
+                        <DataGridTextColumn Header="Age / Gender" Binding="{Binding Age}" Width="85" />
+                        <DataGridTemplateColumn Header="Actions" Width="265" MinWidth="255">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="🧪 New Test" Style="{StaticResource EmeraldBtn}" Height="26" Padding="5,2" Margin="0,0,4,0" FontSize="11" Click="BtnNewOrder_Click" Tag="{Binding}" ToolTip="Create New Test Investigation" />
+                                        <Button Background="{Binding RecordButtonBg}" Height="26" Padding="5,2" Margin="0,0,4,0" Click="BtnViewHistory_Click" Tag="{Binding}" ToolTip="{Binding RecordButtonToolTip}" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="btnBorder" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="btnBorder" Property="Opacity" Value="0.88" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="📂 Records" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="11" Foreground="White" />
+                                                <Border Background="{Binding InnerBadgeBg}" CornerRadius="5" Padding="3,1" Margin="3,0,0,0" VerticalAlignment="Center" Visibility="{Binding InnerBadgeVisibility}">
+                                                    <TextBlock Text="{Binding InnerBadgeText}" FontSize="10" FontWeight="Bold" Foreground="{Binding InnerBadgeFg}" />
+                                                </Border>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Content="🗑️ Delete" Style="{StaticResource SoftDangerBtn}" Height="26" Padding="6,2" FontSize="11" Click="BtnDeletePatient_Click" Tag="{Binding}" ToolTip="Delete Patient Record" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

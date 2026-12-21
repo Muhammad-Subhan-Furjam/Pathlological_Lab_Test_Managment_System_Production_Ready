@@ -1,0 +1,165 @@
+<Window x:Class="PathoLabProCSharp.Views.PatientHistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pasha Lab - Patient Test History &amp; Reports"
+        Height="580" Width="1050" MinHeight="450" MinWidth="850"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BgLight}">
+
+    <Grid Margin="12,10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="1.2*" MinHeight="180" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="1*" MinHeight="150" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Patient Header Card -->
+        <Border Grid.Row="0" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="TxtPatientHeader" Text="👤 Patient Test Records" FontSize="17" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" />
+                    <TextBlock x:Name="TxtPatientDetails" Text="ID: 2629687 | CNIC: 36102345678 | Phone: 03001234567 | Age: 45 / Male" FontSize="12" Foreground="{StaticResource TextMuted}" Margin="0,3,0,0" />
+                </StackPanel>
+
+                <Button Grid.Column="1" Content="➕ Book New Test Order" Style="{StaticResource PrimaryBtn}" Height="34" Click="BtnBookNewOrder_Click" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <!-- Orders Table Card -->
+        <Border Grid.Row="2" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="📋 Past Test Bookings &amp; Invoices" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextDark}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="Click any row to view test details below" FontSize="11" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" />
+                </Grid>
+
+                <DataGrid Grid.Row="2" x:Name="GridPatientOrders" AutoGenerateColumns="False" IsReadOnly="True" RowHeight="40" 
+                          SelectionUnit="FullRow" SelectionMode="Single" SelectionChanged="GridPatientOrders_SelectionChanged"
+                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Order No" Binding="{Binding OrderNo}" Width="125" FontWeight="Bold" />
+                        <DataGridTextColumn Header="Sampling Date" Binding="{Binding SamplingDate}" Width="130" />
+
+                        <!-- Report Date Badge -->
+                        <DataGridTemplateColumn Header="Report Date" Width="135">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding ReportBadgeBg}" BorderBrush="{Binding ReportBadgeBorder}" BorderThickness="1" CornerRadius="10" Padding="7,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding ReportBadgeText}" Foreground="{Binding ReportBadgeFg}" FontSize="11" FontWeight="SemiBold" />
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Tests Summary -->
+                        <DataGridTextColumn Header="Tests Ordered" Binding="{Binding TestsSummary}" Width="*" MinWidth="110" />
+
+                        <!-- Clinical Result Status -->
+                        <DataGridTemplateColumn Header="Status" Width="90">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding StatusBadgeBg}" BorderBrush="{Binding StatusBadgeBorder}" BorderThickness="1" CornerRadius="10" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding StatusBadgeText}" Foreground="{Binding StatusBadgeFg}" FontSize="10.5" FontWeight="SemiBold" />
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="Net Total" Binding="{Binding NetTotal, StringFormat='PKR {0:N0}'}" Width="80" FontWeight="Bold" />
+
+                        <!-- Payment Status Badge -->
+                        <DataGridTemplateColumn Header="Payment" Width="75">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding PaymentBadgeBg}" BorderBrush="{Binding PaymentBadgeBorder}" BorderThickness="1" CornerRadius="10" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding PaymentBadgeText}" Foreground="{Binding PaymentBadgeFg}" FontSize="10.5" FontWeight="Bold" />
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Action Buttons -->
+                        <DataGridTemplateColumn Header="Actions" Width="240">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="✏️ Results" Style="{StaticResource PrimaryBtn}" Height="26" Padding="6,2" Margin="0,0,4,0" FontSize="11" Click="BtnEditResults_Click" Tag="{Binding}" ToolTip="Edit or Enter Test Results" />
+                                        <Button Content="📋 Letterhead" Style="{StaticResource DarkBtn}" Height="26" Padding="6,2" Margin="0,0,4,0" FontSize="11" Click="BtnPrintReportLetterhead_Click" Tag="{Binding}" ToolTip="Print Report Body on Pre-Printed Letterhead (Retains Patient Bar &amp; QR Code)" />
+                                        <Button Content="📄 Full PDF" Style="{StaticResource EmeraldBtn}" Height="26" Padding="6,2" FontSize="11" Click="BtnPrintReport_Click" Tag="{Binding}" ToolTip="Print Complete Report with Lab Header &amp; Footer" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Selected Order Test Details & Results Preview Card -->
+        <Border Grid.Row="4" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="TxtSelectedOrderTitle" Grid.Row="0" Text="🔬 Test Details &amp; Results for Selected Booking" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource TextDark}" />
+
+                <DataGrid Grid.Row="2" x:Name="GridSelectedOrderDetails" AutoGenerateColumns="False" IsReadOnly="True" RowHeight="32" 
+                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Investigation / Test" Binding="{Binding TestName}" Width="190" FontWeight="Bold" />
+                        <DataGridTextColumn Header="Parameter" Binding="{Binding ParamName}" Width="210" />
+
+                        <DataGridTemplateColumn Header="Entered Result" Width="140">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DisplayResult}" FontWeight="Bold" Foreground="{Binding ResultColor}" VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn Header="Flag" Width="95">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding FlagBg}" BorderBrush="{Binding FlagBorder}" BorderThickness="1" CornerRadius="8" Padding="6,1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Flag}" Foreground="{Binding FlagColor}" FontSize="10.5" FontWeight="Bold" />
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="100" />
+                        <DataGridTextColumn Header="Reference Normal Range" Binding="{Binding NormalRange}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Close Button -->
+        <StackPanel Grid.Row="6" HorizontalAlignment="Right">
+            <Button Content="Close Window" Style="{StaticResource SecondaryBtn}" Height="34" Width="120" Click="BtnClose_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

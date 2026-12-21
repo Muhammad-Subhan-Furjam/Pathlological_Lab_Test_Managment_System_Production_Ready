@@ -1,0 +1,138 @@
+<Window x:Class="PashaLab_KeyGen.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🔑 Pasha Lab Pro - Master Key Generator" 
+        Height="590" Width="620"
+        WindowStartupLocation="CenterScreen" 
+        ResizeMode="CanMinimize"
+        Background="#F1F5F9">
+
+    <Window.Resources>
+        <!-- Modern Styling Tokens -->
+        <SolidColorBrush x:Key="CardBg" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="BorderLight" Color="#E2E8F0" />
+        <SolidColorBrush x:Key="AccentBlue" Color="#0284C7" />
+        <SolidColorBrush x:Key="AccentBlueHover" Color="#0369A1" />
+        <SolidColorBrush x:Key="AccentSoft" Color="#E0F2FE" />
+        <SolidColorBrush x:Key="TextDark" Color="#0F172A" />
+        <SolidColorBrush x:Key="TextMuted" Color="#64748B" />
+
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBlue}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="#F8FAFC" />
+            <Setter Property="Foreground" Value="{StaticResource TextDark}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderLight}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Padding="22">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="14" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="18,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="🔑 Pasha Lab Pro KeyGen" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" />
+                        <TextBlock Text="Private Offline Workstation Activation Authority" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="{StaticResource AccentSoft}" CornerRadius="12" Padding="12,5" VerticalAlignment="Center">
+                        <TextBlock Text="🔒 Developer Master Tool" FontWeight="Bold" FontSize="11" Foreground="{StaticResource AccentBlue}" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Generator Card -->
+            <Border Grid.Row="2" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="24,20">
+                <StackPanel VerticalAlignment="Top">
+
+                    <!-- Target Software Edition -->
+                    <TextBlock Text="Target Software Edition:" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,0,0,6" />
+                    <ComboBox x:Name="CmbEdition" Height="34" FontSize="13" Padding="10,6" Margin="0,0,0,14" SelectedIndex="0">
+                        <ComboBoxItem Content="Pasha Lab Pro (All Tests)" Tag="PashaLabPro" />
+                        <ComboBoxItem Content="Pasha Lab Health (29 Tests)" Tag="PashaLabHealth" />
+                        <ComboBoxItem Content="Faseeh Lab Pro (All Tests)" Tag="FaseehLabPro" />
+                        <ComboBoxItem Content="Faseeh Lab Health (29 Tests)" Tag="FaseehLabHealth" />
+                    </ComboBox>
+
+                    <!-- Machine ID Input -->
+                    <TextBlock Text="Client Machine ID:" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,0,0,6" />
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="90" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="TxtClientMachineId" Height="36" FontSize="13" Padding="10,7" ToolTip="Paste Machine ID from client (e.g. PLAB-XXXX-XXXX-XXXX)" />
+                        <Button Grid.Column="2" Content="📋 Paste" Style="{StaticResource SecondaryBtn}" Height="36" Click="BtnPaste_Click" />
+                    </Grid>
+                    <TextBlock Text="• Paste the Machine ID sent by the client from their activation screen." FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,0,0,16" />
+
+                    <!-- License Mode Indicator -->
+                    <Border Background="#F8FAFC" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="6" Padding="14,10" Margin="0,0,0,18">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="🛡️ License Mode:" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,0,8,0" />
+                            <TextBlock Text="Permanent Single-Workstation License (LIFETIME)" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AccentBlue}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Generate Button -->
+                    <Button x:Name="BtnGenerate" Content="⚡ Generate Activation Key" Style="{StaticResource PrimaryBtn}" Height="40" Click="BtnGenerate_Click" Margin="0,0,0,18" FontSize="14" />
+
+                    <!-- Output Activation Key -->
+                    <TextBlock Text="Generated Activation Key:" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,0,0,6" />
+                    <Grid Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="100" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="TxtOutputKey" Height="38" IsReadOnly="True" FontWeight="Bold" FontSize="14" Padding="10,8" Foreground="{StaticResource AccentBlue}" Background="#F8FAFC" />
+                        <Button Grid.Column="2" x:Name="BtnCopyKey" Content="📋 Copy Key" Style="{StaticResource SecondaryBtn}" Height="38" Click="BtnCopyKey_Click" />
+                    </Grid>
+                    <TextBlock Text="• Copy and send this activation key to the client on WhatsApp to activate their machine." FontSize="11" Foreground="{StaticResource TextMuted}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

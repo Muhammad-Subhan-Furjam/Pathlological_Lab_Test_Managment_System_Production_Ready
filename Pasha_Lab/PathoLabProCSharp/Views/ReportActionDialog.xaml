@@ -1,0 +1,213 @@
+<Window x:Class="PathoLabProCSharp.Views.ReportActionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Document Generated - Print or View"
+        Height="595" Width="715"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BgLight}">
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Row 0: Top Header Card -->
+        <Border Grid.Row="0" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="8" Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="TxtTitle" Text="📄 Report Generated Successfully" FontSize="16" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" />
+                    <TextBlock x:Name="TxtSubtitle" Text="Patient: -- | ID: -- | Order: --" FontSize="12" Foreground="{StaticResource TextDark}" Margin="0,3,0,0" FontWeight="SemiBold" />
+                </StackPanel>
+
+                <Border Grid.Column="1" x:Name="BadgeReportType" Background="{StaticResource AccentSoft}" CornerRadius="6" Padding="10,4" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtBadge" Text="Complete Report" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentText}" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Row 2: Customizable Printing Preferences Card (Defaults: A4, Actual size, 600 dpi, Black & White, Full-Page) -->
+        <Border Grid.Row="2" Background="{StaticResource CardBg}" BorderBrush="#CBD5E1" BorderThickness="1.2" CornerRadius="8" Padding="14,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Section Header with active defaults status badge -->
+                <DockPanel Grid.Row="0" LastChildFill="False">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <TextBlock Text="⚙️ Printing Preferences" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" />
+                        <TextBlock Text="— HP LaserJet 1320 PCL 5 &amp; Direct Print Ready" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="6,1,0,0" FontStyle="Italic" />
+                    </StackPanel>
+                    <Border DockPanel.Dock="Right" Background="#EFF6FF" BorderBrush="#93C5FD" BorderThickness="1" CornerRadius="4" Padding="8,2">
+                        <TextBlock x:Name="TxtPrefSummary" Text="A4 | Actual size | 600 dpi | Black &amp; White" FontSize="10.5" FontWeight="Bold" Foreground="#1D4ED8" />
+                    </Border>
+                </DockPanel>
+
+                <!-- Preferences Form: Paper Size, Scale (%), Quality (DPI), Color Mode -->
+                <Grid Grid.Row="1" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="1.05*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="0.95*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="1.05*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 1. Paper Size (Default: A4) -->
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Paper Size" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                        <ComboBox x:Name="CmbPaperSize" Height="30" FontSize="11.5" FontWeight="SemiBold" SelectionChanged="PreferenceControl_Changed">
+                            <ComboBoxItem Content="A4 (210 × 297 mm)" Tag="A4" IsSelected="True" />
+                            <ComboBoxItem Content="8.25&quot; × 11.5&quot; (Custom)" Tag="8.25x11.5" />
+                            <ComboBoxItem Content="Letter (8.5 × 11 in)" Tag="Letter" />
+                            <ComboBoxItem Content="Legal (8.5 × 14 in)" Tag="Legal" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- 2. Scale (%) (Default: Actual size) -->
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Scale (%)" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                        <ComboBox x:Name="CmbScale" Height="30" FontSize="11.5" FontWeight="SemiBold" IsEditable="True" SelectionChanged="PreferenceControl_Changed" LostFocus="CmbScale_LostFocus">
+                            <ComboBoxItem Content="Actual size" Tag="Actual" IsSelected="True" />
+                            <ComboBoxItem Content="Fit to page" Tag="FitToPage" />
+                            <ComboBoxItem Content="Fit to paper" Tag="FitToPaper" />
+                            <ComboBoxItem Content="100 %" Tag="100" />
+                            <ComboBoxItem Content="102 %" Tag="102" />
+                            <ComboBoxItem Content="105 %" Tag="105" />
+                            <ComboBoxItem Content="98 %" Tag="98" />
+                            <ComboBoxItem Content="95 %" Tag="95" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- 3. Quality (Default: 600 dpi for HP LaserJet 1320 PCL 5) -->
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Quality" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                        <ComboBox x:Name="CmbQuality" Height="30" FontSize="11.5" FontWeight="SemiBold" IsEditable="True" SelectionChanged="PreferenceControl_Changed" LostFocus="CmbQuality_LostFocus">
+                            <ComboBoxItem Content="600 dpi" Tag="600" IsSelected="True" />
+                            <ComboBoxItem Content="1200 dpi" Tag="1200" />
+                            <ComboBoxItem Content="300 dpi" Tag="300" />
+                            <ComboBoxItem Content="150 dpi" Tag="150" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- 4. Color Mode (Default: Black & White) -->
+                    <StackPanel Grid.Column="6">
+                        <TextBlock Text="Color Mode" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextDark}" Margin="0,0,0,3" />
+                        <ComboBox x:Name="CmbColorMode" Height="30" FontSize="11.5" FontWeight="SemiBold" SelectionChanged="PreferenceControl_Changed">
+                            <ComboBoxItem x:Name="CmbItemColor" Content="🎨 Color" Tag="Color" />
+                            <ComboBoxItem x:Name="CmbItemMonochrome" Content="⚫ Black &amp; White" Tag="Monochrome" IsSelected="True" />
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Row 2: Full-Page Coverage Toggle & Save/Reset Custom Preferences -->
+                <DockPanel Grid.Row="2" Margin="0,9,0,0" LastChildFill="False">
+                    <CheckBox x:Name="ChkFullPageMargins" DockPanel.Dock="Left" IsChecked="True" VerticalAlignment="Center"
+                              Content="Full-Page Coverage (Zero Margins / No Borders)" FontSize="11" FontWeight="SemiBold" Foreground="#1E293B"
+                              Checked="PreferenceCheckBox_Changed" Unchecked="PreferenceCheckBox_Changed" />
+
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                        <Button x:Name="BtnSavePrefs" Content="💾 Save as Default" Style="{StaticResource SecondaryBtn}" Height="26" Padding="10,2" FontSize="10.5" FontWeight="SemiBold" Margin="0,0,6,0" Click="BtnSavePrefs_Click" ToolTip="Save your Paper Size, Scale, 600 DPI, Black &amp; White, Printer, and Full-Page settings as default" />
+                        <Button x:Name="BtnResetPrefs" Content="↺ Reset Defaults" Style="{StaticResource SecondaryBtn}" Height="26" Padding="10,2" FontSize="10.5" Click="BtnResetPrefs_Click" ToolTip="Restore defaults: A4, Actual size, 600 dpi, Black &amp; White, Full-Page Coverage" />
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Border>
+
+        <!-- Row 4: Choice Cards Grid: Direct Print vs View in Edge -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Card 1: Direct Background Print (HP LaserJet 1320 PCL 5 Compatible) -->
+            <Border Grid.Column="0" Background="#F0FDF4" BorderBrush="#86EFAC" BorderThickness="1.5" CornerRadius="8" Padding="14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="🖨️ Direct Print" FontSize="14.5" FontWeight="Bold" Foreground="#15803D" />
+                        <TextBlock x:Name="TxtPrinterSubtitle" Text="Auto-Detect Printer (HP LaserJet 1320 PCL 5 Ready)" FontSize="11" FontWeight="SemiBold" Foreground="#166534" Margin="0,1,0,0" />
+                    </StackPanel>
+
+                    <!-- Target Printer Selector -->
+                    <StackPanel Grid.Row="1" Margin="0,7,0,0">
+                        <TextBlock Text="Target Printer:" FontSize="10.5" FontWeight="SemiBold" Foreground="#166534" Margin="0,0,0,2" />
+                        <ComboBox x:Name="CmbPrinters" Height="27" FontSize="11" FontWeight="SemiBold" SelectionChanged="PreferenceControl_Changed"
+                                  ToolTip="Auto-selects HP LaserJet 1320 PCL 5 if installed, or your Windows default printer" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="2" Text="Prints directly to the selected printer at native resolution with your chosen paper size, scaling, monochrome toner mode, and full-page coverage."
+                               FontSize="11" Foreground="#374151" TextWrapping="Wrap" Margin="0,6,0,6" LineHeight="14.5" />
+
+                    <!-- Settings Pill for Print -->
+                    <Border Grid.Row="3" Background="#DCFCE7" CornerRadius="4" Padding="6,3" Margin="0,0,0,8" HorizontalAlignment="Left">
+                        <TextBlock x:Name="TxtPrintPill" Text="📄 A4  •  🔍 Actual size  •  600 dpi  •  ⚫ Black &amp; White" FontSize="10" FontWeight="Bold" Foreground="#15803D" />
+                    </Border>
+
+                    <Button Grid.Row="4" x:Name="BtnDirectPrint" Content="🖨️ Print Now" Style="{StaticResource EmeraldBtn}" Height="36" FontWeight="Bold" FontSize="12.5" Click="BtnDirectPrint_Click" ToolTip="Send document directly to printer with chosen preferences" />
+                </Grid>
+            </Border>
+
+            <!-- Card 2: View in Microsoft Edge -->
+            <Border Grid.Column="2" Background="#EFF6FF" BorderBrush="#93C5FD" BorderThickness="1.5" CornerRadius="8" Padding="14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="👁️ View in Edge" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentBlue}" />
+                        <TextBlock Text="Open with Pre-Set Print Preview" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentText}" Margin="0,1,0,0" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="1" Text="Opens PDF in Microsoft Edge with printing preferences (A4, Actual size, 600 dpi, Black &amp; White, Zero Margins) pre-set for review or Ctrl+P print preview."
+                               FontSize="11.5" Foreground="#374151" TextWrapping="Wrap" Margin="0,8,0,6" LineHeight="15.5" />
+
+                    <!-- Settings Pill for Edge -->
+                    <Border Grid.Row="2" Background="#DBEAFE" CornerRadius="4" Padding="6,3" Margin="0,0,0,8" HorizontalAlignment="Left">
+                        <TextBlock x:Name="TxtEdgePill" Text="📄 A4  •  🔍 Actual size  •  600 dpi  •  ⚫ Black &amp; White" FontSize="10" FontWeight="Bold" Foreground="#1D4ED8" />
+                    </Border>
+
+                    <Button Grid.Row="3" x:Name="BtnViewEdge" Content="👁️ View in Edge" Style="{StaticResource PrimaryBtn}" Height="36" FontWeight="Bold" FontSize="12.5" Click="BtnViewEdge_Click" ToolTip="Open report in Microsoft Edge with pre-configured print preferences" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Row 6: Bottom Action Row -->
+        <Border Grid.Row="6" Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="6" Padding="12,8">
+            <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Right" Content="✕ Close" Style="{StaticResource SecondaryBtn}" Height="30" Padding="16,2" FontWeight="SemiBold" FontSize="12" Click="BtnClose_Click" />
+                <Button DockPanel.Dock="Left" Content="📁 Open Saved Folder" Style="{StaticResource SecondaryBtn}" Height="30" Padding="12,2" FontSize="11.5" Click="BtnOpenFolder_Click" Margin="0,0,10,0" />
+                <TextBlock x:Name="TxtFilePath" Text="Saved to: ..." VerticalAlignment="Center" FontSize="11" Foreground="{StaticResource TextMuted}" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
