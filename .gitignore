@@ -3,3 +3,67 @@
 PashaLab_Archive_And_Extras/Client_Release/*.exe
 *.exe
 *.msi
+
+# ===== Large installer binaries (134 MB each - do not commit) =====
+Pasha_Lab/Setup_Package/FaseehLabPro/FaseehLabPro_Setup.exe
+Pasha_Lab/Setup_Package/PashaLabHealth/PashaLabHealth_Setup.exe
+Pasha_Lab/Setup_Package/FaseehLab_Full/FaseehLab_Setup_Full.exe
+Pasha_Lab/Setup_Package/PashaLabPro/PashaLabPro_Setup.exe
+Pasha_Lab/Setup_Package/FaseehLabHealth/FaseehLabHealth_Setup.exe
+Pasha_Lab/Setup_Package/PashaLab_Setup.exe
+PashaLab_Archive_And_Extras/dist_installer/PashaLab_Setup.exe
+PashaLab_Archive_And_Extras/Client_Release/PashaLab_Setup.exe
+
+# ===== Exclude all exe/installer files by pattern =====
+*.exe
+*.msi
+*.dmg
+*.pkg
+*.app
+*.zip
+*.tar.gz
+
+# ===== Node / JS =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+build/
+.cache/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+venv/
+env/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# ===== Environment / secrets =====
+.env
+.env.*
+*.pem
+*.key
+config/secrets.*
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== OS / editor =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# ===== Database dumps =====
+*.sqlite
+*.sqlite3
+*.db
+dump.sql
