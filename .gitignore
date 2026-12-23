@@ -1,0 +1,5 @@
+
+# Large installer binaries (do not commit)
+PashaLab_Archive_And_Extras/Client_Release/*.exe
+*.exe
+*.msi
